@@ -6,22 +6,46 @@
 
 Flow Comparison Viewer is a local browser app for comparing saved two-dimensional velocity fields. It shows horizontal and vertical velocity, velocity magnitude, vorticity, divergence, streamlines, and velocity error when a reference is provided. Figures export as PNG, PDF, or SVG.
 
-### Installation and launch
+### Start the viewer
 
-Use Python 3.10–3.13. Open a terminal in the repository directory and create an environment.
+Open a terminal in the repository directory. Use Python 3.10–3.13.
 
-```sh
-python -m venv .venv
-```
-
-On macOS or Linux, activate it with `source .venv/bin/activate`. On Windows PowerShell, use `.\.venv\Scripts\Activate.ps1`. Install the dependencies and start the app.
+**First launch on macOS or Linux**
 
 ```sh
-python -m pip install -r requirements.txt
-python -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+./start.sh
 ```
 
-Open the local address printed in the terminal, usually `http://127.0.0.1:8501`. Choose **Example** in the sidebar to see two generated cases. To try the upload workflow, run `python examples/make_demo.py`, choose **Import data**, and upload `comparison-example.npz`. The app reads the file on the machine where it runs. Press Ctrl+C in the terminal to stop it.
+**Later launches on macOS or Linux**
+
+```sh
+./start.sh
+```
+
+The launcher uses the existing `.venv`. You can run it from a fresh terminal without activating the environment or installing again.
+
+**Windows PowerShell**
+
+On the first launch, run the first two lines to install. On later launches, run only the last line.
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
+```
+
+Open [http://127.0.0.1:8501](http://127.0.0.1:8501) in your browser. Select **Dataset → Example** in the sidebar for a quick look. Press Ctrl+C in the terminal to stop the viewer.
+
+### Import a file into the viewer
+
+1. Prepare a `.npz` comparison file using the format below. For a trial run, generate one with `.venv/bin/python examples/make_demo.py` on macOS/Linux or `.\.venv\Scripts\python.exe examples\make_demo.py` in Windows PowerShell. This creates `comparison-example.npz` in the repository directory.
+2. In the browser, open **Dataset** at the top of the sidebar and choose **Import data**. This opens the **Upload comparison pack** control.
+3. Click **Browse files** and select your `.npz`, or drag it onto that control. After loading, the viewer lists the cases and models from your file.
+4. Choose the cases, models, and time to display. The download buttons are below the figure.
+
+The file is read by the viewer running on your machine.
 
 ### Comparing fields
 
@@ -29,7 +53,7 @@ Open the local address printed in the terminal, usually `http://127.0.0.1:8501`.
 - **Trajectory** shows one case and one model at up to 28 recorded times in the selected range, with a matching reference when available.
 - Use **Quantity** to choose the field and **Color scale** to adjust the limits. Use the download buttons below the figure for PNG, PDF, or SVG.
 
-### Importing your data
+### Preparing a comparison file
 
 Put the cases and models you want to compare into one NumPy `.npz` file. Its `metadata` array stores a single JSON string. Each data array starts with a case ID followed by two underscores.
 
@@ -80,22 +104,46 @@ np.savez_compressed(
 
 流场对比查看器在本机浏览器中运行，用于对比已经保存的二维速度场。可以查看水平和竖直速度、速度幅值、涡量、散度和流线。提供参考场后，还可以查看速度误差。图件支持导出 PNG、PDF 或 SVG。
 
-### 安装和启动
+### 启动查看器
 
-使用 Python 3.10–3.13。在本仓库目录打开终端并创建虚拟环境。
+在仓库目录打开终端，使用 Python 3.10–3.13。
 
-```sh
-python -m venv .venv
-```
-
-macOS 或 Linux 用 `source .venv/bin/activate` 激活环境。Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1`。然后安装依赖并启动工具。
+**macOS 或 Linux 首次启动**
 
 ```sh
-python -m pip install -r requirements.txt
-python -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+./start.sh
 ```
 
-在浏览器打开终端显示的本地地址，通常是 `http://127.0.0.1:8501`。在侧栏选 **Example** 可查看两个合成案例。要试用上传流程，运行 `python examples/make_demo.py`，选择 **Import data**，再上传生成的 `comparison-example.npz`。文件由运行工具的本机读取。要停止，在终端按 Ctrl+C。
+**macOS 或 Linux 非首次启动（无需再安装环境）**
+
+```sh
+./start.sh
+```
+
+脚本会直接使用已有的 `.venv`。即使新开终端，也可以直接运行，无需先激活环境。
+
+**Windows PowerShell**
+
+首次启动先执行前两行安装环境，再执行第三行。之后每次启动只执行第三行。
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
+```
+
+在浏览器打开 [http://127.0.0.1:8501](http://127.0.0.1:8501)。想先看效果，可在左侧选 **Dataset → Example**。关闭工具时在终端按 Ctrl+C。
+
+### 在网页中导入文件
+
+1. 按下文格式准备一个 `.npz` 文件。想先试一次，可在 macOS/Linux 运行 `.venv/bin/python examples/make_demo.py`，或在 Windows PowerShell 运行 `.\.venv\Scripts\python.exe examples\make_demo.py`，在仓库目录生成 `comparison-example.npz`。
+2. 打开网页左侧顶部的 **Dataset（数据集）**，选 **Import data（导入数据）**。左侧会出现 **Upload comparison pack（上传对比文件）**。
+3. 点击 **Browse files（浏览文件）** 选择 `.npz`，也可以把文件拖到上传框。加载后，页面会列出文件内的案例和模型。
+4. 选择要看的案例、模型和时刻。导出按钮在图下方。
+
+文件由你本机运行的查看器读取。
 
 ### 对比流场
 
@@ -103,7 +151,7 @@ python -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageS
 - **Trajectory（轨迹对比）** 展示一个案例、一个模型在所选时间范围内的至多 28 个已保存时刻。有参考场时会同时显示同一时刻的参考解。
 - 在 **Quantity** 中选择场量，在 **Color scale** 中调整色标。用图下方的按钮下载 PNG、PDF 或 SVG。
 
-### 导入自己的数据
+### 准备用于导入的数据文件
 
 把要对比的案例和模型保存到一个 NumPy `.npz` 文件中。`metadata` 保存一段 JSON 字符串。每个数据数组的键都以案例 ID 开头，后接两个下划线。
 
