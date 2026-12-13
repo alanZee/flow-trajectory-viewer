@@ -1,0 +1,7 @@
+.venv/
+.matplotlib/
+__pycache__/
+.DS_Store
+*.npz
+viewer_local.py
+.streamlit/secrets.toml
